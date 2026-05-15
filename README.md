@@ -1,73 +1,80 @@
-# React + TypeScript + Vite
+# Product List
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Невеликий навчальний React‑проєкт для відображення списку продуктів у вигляді карток.  
+Застосунок показує назву продукту, його ціну та категорію.
 
-Currently, two official plugins are available:
+## Що реалізовано
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Передавання масиву продуктів із компонента `App` у компонент `ProductList` через props.
+- Подвійне передавання props: `App -> ProductList -> ProductItem`.
+- Рендеринг списку продуктів через `map()`.
+- Використання унікального `key` для кожної картки.
+- Окремий компонент `ProductItem` для відображення одного продукту.
+- Сітка карток на CSS Grid.
+- Hover‑ефект для карток: тінь, плавна анімація та легке підняття при наведенні.
+- Адаптивна сітка через `repeat(auto-fit, minmax(250px, 1fr))`.
 
-## React Compiler
+## Структура проєкту
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+src/
+- components/
+  - ProductList.tsx
+  - ProductItem.tsx
+- App.tsx
+- App.css
 
-## Expanding the ESLint configuration
+## Як працює застосунок
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Компонент `App` містить масив продуктів, header та footer.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Компонент `ProductList` отримує масив продуктів через props `items` і відображає список карток.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Компонент `ProductItem` отримує один об’єкт `product` і показує назву, ціну та категорію продукту.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Технології
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- React
+- TypeScript
+- CSS
+- Vite
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Стилізація
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+У проєкті використано:
+
+- CSS Grid для побудови адаптивної сітки карток
+- `box-shadow` для м’якої тіні
+- `border-radius` для заокруглення кутів
+- `transition` для плавної анімації
+- `transform: translateY(-4px)` для hover‑ефекту
+
+## Запуск проєкту
+
+1. Встановити залежності:
+
+`npm install`
+
+2. Запустити локальний сервер:
+
+`npm run dev`
+
+3. Відкрити застосунок у браузері за адресою, яку покаже Vite  
+(зазвичай це `http://localhost:5173`)
+
+## Чого навчає цей проєкт
+
+- Працювати з props у React
+- Передавати дані між компонентами
+- Ділити застосунок на маленькі багаторазово придатні компоненти
+- Використовувати `map()` для відображення списків
+- Працювати з `key` у списках
+- Створювати просту адаптивну сітку на CSS Grid
+- Додавати hover‑ефекти до елементів інтерфейсу
+
+## Можливі покращення
+
+- Додати фільтрацію продуктів за категоріями
+- Додати пошук за назвою
+- Додати сортування за ціною
+- Додати картинки продуктів
+- Зробити окрему стилізацію для header і footer
