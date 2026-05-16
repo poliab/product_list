@@ -14,8 +14,8 @@ function ProductItem({product}: ProductItemProps) {
 	return (
 	<div className='productItem'>
 	  <h3>{product.name}</h3>
-	  <p>Цена: {product.price}</p>
-	  <p>Категория: {product.category}</p>
+	  <p>Ціна: {product.price}</p>
+	  <p>Категорія: {product.category}</p>
   </div>)
 }
 
