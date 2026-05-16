@@ -22,3 +22,57 @@
 	box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
 	background-color: rgb(230, 230, 253);
 }
+
+.addProductForm {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	margin-bottom: 24px;
+	padding: 16px;
+	border: 1px solid #dcdcdc;
+	border-radius: 12px;
+	background-color: #f8fbff;
+}
+
+.addProductForm input {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid #cfcfcf;
+	border-radius: 10px;
+	font-size: 16px;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	box-sizing: border-box;
+}
+
+.addProductForm input:focus {
+	border-color: #7c8cff;
+	box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.15);
+}
+
+.addProductForm button {
+	padding: 12px 16px;
+	border: none;
+	border-radius: 10px;
+	background-color: #7c8cff;
+	color: white;
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.addProductForm button:hover {
+	background-color: #6677ee;
+	transform: translateY(-1px);
+}
+
+.addProductForm button:active {
+	transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+	.addProductForm {
+		grid-template-columns: 1fr;
+	}
+}
